@@ -1,0 +1,175 @@
+name: EV charger
+products:
+  - id: w348ligots4qo1rh
+    manufacturer: Lectron
+    model: 12A Portable Charger J1772
+entities:
+  - entity: sensor
+    class: enum
+    translation_key: status
+    icon: "mdi:ev-station"
+    dps:
+      - id: 3
+        type: string
+        name: sensor
+        mapping:
+          - dps_val: charger_free
+            value: available
+          - dps_val: charger_insert
+            value: plugged_in
+          - dps_val: charger_free_fault
+            value: fault_unplugged
+          - dps_val: charger_wait
+            value: waiting
+          - dps_val: charger_charging
+            value: charging
+          - dps_val: charger_pause
+            value: paused
+          - dps_val: charger_end
+            value: charged
+          - dps_val: charger_fault
+            value: fault
+          - dps_val: charger_suddenStop
+            value: fault
+      - id: 22
+        type: string
+        name: meter_id
+      - id: 23
+        type: string
+        name: system_version
+      - id: 27
+        type: string
+        name: online_state
+      - id: 103
+        type: boolean
+        name: hardwired
+  - entity: switch
+    icon: "mdi:ev-station"
+    dps:
+      - id: 18
+        type: boolean
+        name: switch
+  - entity: select
+    name: Charge current
+    category: config
+    icon: "mdi:current-ac"
+    dps:
+      - id: 106
+        type: string
+        name: option
+        mapping:
+          - dps_val: 8A
+            value: 8 A
+          - dps_val: 12A
+            value: 12 A
+      - id: 4
+        type: integer
+        name: charge_cur_set
+  - entity: sensor
+    class: energy
+    dps:
+      - id: 1
+        type: integer
+        name: sensor
+        unit: kWh
+        class: total_increasing
+        mapping:
+          - scale: 100
+  - entity: sensor
+    name: Last charge
+    class: energy_storage
+    dps:
+      - id: 25
+        type: integer
+        name: sensor
+        optional: true
+        unit: kWh
+        class: measurement
+        mapping:
+          - scale: 100
+      - id: 15
+        type: integer
+        name: balance_energy
+        mapping:
+          - scale: 100
+      - id: 17
+        type: integer
+        name: energy_charge
+        mapping:
+          - scale: 100
+  - entity: sensor
+    class: voltage
+    dps:
+      - id: 6
+        type: base64
+        name: sensor
+        optional: true
+        force: true
+        unit: V
+        class: measurement
+        mask: "FFFF00000000000000000000"
+        mapping:
+          - scale: 10
+  - entity: sensor
+    class: current
+    dps:
+      - id: 6
+        type: base64
+        name: sensor
+        optional: true
+        force: true
+        unit: A
+        class: measurement
+        mask: "0000FFFFFF00000000000000"
+        mapping:
+          - scale: 1000
+  - entity: sensor
+    class: power
+    dps:
+      - id: 6
+        type: base64
+        name: sensor
+        optional: true
+        force: true
+        unit: kW
+        class: measurement
+        mask: "0000000000FFFFFF00000000"
+        mapping:
+          - scale: 1000
+  - entity: binary_sensor
+    class: problem
+    category: diagnostic
+    dps:
+      - id: 10
+        type: bitfield
+        name: sensor
+        mapping:
+          - dps_val: 0
+            value: false
+          - value: true
+      - id: 10
+        type: bitfield
+        name: fault_code
+  - entity: sensor
+    name: Connection state
+    category: diagnostic
+    dps:
+      - id: 13
+        type: string
+        name: sensor
+  - entity: sensor
+    name: Charge mode
+    category: diagnostic
+    dps:
+      - id: 14
+        type: string
+        name: sensor
+  - entity: sensor
+    class: temperature
+    category: diagnostic
+    dps:
+      - id: 24
+        type: integer
+        name: sensor
+        unit: F
+        class: measurement
