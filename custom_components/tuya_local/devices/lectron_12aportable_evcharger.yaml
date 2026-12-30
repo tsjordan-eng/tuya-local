@@ -7,7 +7,6 @@ entities:
   - entity: sensor
     class: enum
     translation_key: status
-    icon: "mdi:ev-station"
     dps:
       - id: 3
         type: string
@@ -34,6 +33,7 @@ entities:
       - id: 22
         type: string
         name: meter_id
+        sensitive: true
       - id: 23
         type: string
         name: system_version
@@ -44,7 +44,6 @@ entities:
         type: boolean
         name: hardwired
   - entity: switch
-    icon: "mdi:ev-station"
     dps:
       - id: 18
         type: boolean
@@ -52,7 +51,6 @@ entities:
   - entity: select
     name: Charge current
     category: config
-    icon: "mdi:current-ac"
     dps:
       - id: 106
         type: string
